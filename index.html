@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ভোটার তথ্য অনুসন্ধান</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page-wrapper">
+    <header class="top-header">
+        <div class="brand-area">
+            <div class="ec-emblem">
+                <span class="nk">নি ক</span>
+                <span class="bd">বাংলাদেশ</span>
+            </div>
+            <div class="header-sep"></div>
+            <div class="title-block">
+                <h1>ভোটার তথ্য অনুসন্ধান</h1>
+                <p>জাতীয় পরিচয় ভিত্তিক ভোটার তালিকা থেকে তথ্য খুঁজুন</p>
+            </div>
+        </div>
+        <div class="right-pill">
+            <span class="lens">&#9906;</span>
+            <div class="pill-text">
+                <strong>সহজে খুঁজুন</strong>
+                <span>আপনার ভোটার তথ্য</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-body">
+        <section class="upload-card">
+            <div class="upload-left">
+                <div class="pdf-badge">PDF</div>
+                <div class="upload-label">
+                    <h2>ভোটার তালিকার PDF ফাইল আপলোড করুন</h2>
+                    <p>(যেকোনো সাইজের PDF ফাইল সাপোর্ট করে — কোনো MB লিমিট নেই)</p>
+                </div>
+            </div>
+
+            <div class="file-box">
+                <input type="file" id="pdfInput" accept="application/pdf" onchange="onFileSelected()">
+                <span class="check-circle" id="fileCheck">&#10003;</span>
+            </div>
+
+            <button type="button" class="btn-green-upload" onclick="uploadAndParsePDF()">
+                &#11014; ফাইল আপলোড করুন
+            </button>
+        </section>
+
+        <div id="statusBanner" class="status-banner">
+            <span class="check-circle">&#10003;</span>
+            <span id="statusText">PDF ফাইল আপলোড করার জন্য প্রস্তুত!</span>
+        </div>
+
+        <section class="panel">
+            <div class="panel-head-blue">
+                <span>&#9906; তথ্য খুঁজুন</span>
+            </div>
+            <div class="search-fields">
+                <div class="field-card">
+                    <label for="fName">নাম</label>
+                    <input type="text" id="fName" placeholder="যেমন: মোঃ মনির" onkeydown="if(event.key==='Enter') runSearch()">
+                </div>
+                <div class="field-card">
+                    <label for="fFather">পিতার নাম</label>
+                    <input type="text" id="fFather" placeholder="যেমন: আব্দুল করিম" onkeydown="if(event.key==='Enter') runSearch()">
+                </div>
+                <div class="field-card">
+                    <label for="fMother">মাতার নাম</label>
+                    <input type="text" id="fMother" placeholder="যেমন: আছিয়া বেগম" onkeydown="if(event.key==='Enter') runSearch()">
+                </div>
+                <div class="field-card">
+                    <label for="fYear">জন্মসাল</label>
+                    <select id="fYear" onchange="runSearch()">
+                        <option value="">-- নির্বাচন করুন --</option>
+                    </select>
+                </div>
+                <div class="field-card">
+                    <label for="fVoterNo">ভোটার নম্বর</label>
+                    <input type="text" id="fVoterNo" placeholder="যেমন: 1234567890" onkeydown="if(event.key==='Enter') runSearch()">
+                </div>
+            </div>
+            <div class="search-btn-row">
+                <button type="button" class="btn-blue-search" onclick="runSearch()">&#9906; সার্চ করুন</button>
+                <button type="button" class="btn-clear" onclick="clearFilters()">রিসেট</button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head-green">
+                <span>&#10003; সার্চ ফলাফল</span>
+                <span id="countLabel" style="font-size: 14px; font-weight: 600;">মোট: ০ টি</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ক্রমিক নং</th>
+                            <th>নাম</th>
+                            <th>পিতার নাম</th>
+                            <th>মাতার নাম</th>
+                            <th>জন্মসাল</th>
+                            <th>ভোটার নম্বর</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultTbody">
+                        <tr>
+                            <td colspan="6" class="no-data">ভোটার তালিকার PDF ফাইল আপলোড করে যেকোনো তথ্য দিয়ে সার্চ করুন।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="bottom-note">
+            <div class="note-left">
+                <span class="info-badge">i</span>
+                <span><strong>উল্লেখ্য:</strong> এই তথ্য শুধুমাত্র তথ্য জানার জন্য, সরকারি নথি হিসেবে ব্যবহারযোগ্য নয়।</span>
+            </div>
+            <div class="tag-right">#MoniR-02</div>
+        </footer>
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
