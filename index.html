@@ -1,97 +1,115 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ভোটার তথ্য অনুসন্ধান | #MoniR-02</title>
-<meta name="description" content="নিজের PDF ভোটার তালিকা থেকে তথ্য অনুসন্ধানের ব্রাউজারভিত্তিক টুল।">
-<style>
-:root{--blue:#064b9b;--blue2:#0875df;--green:#07833e;--ink:#14213d;--line:#b8d2ee;--bg:#f3f8ff}
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Bengali","Nirmala UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
-header{background:linear-gradient(110deg,#06418a,#0967bd);color:#fff;padding:24px 16px;text-align:center}
-header h1{font-size:clamp(25px,4vw,42px);margin:0 0 8px}header p{margin:0;font-size:16px}
-main{max-width:1200px;margin:22px auto;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 10px #173f6812;margin-bottom:16px;overflow:hidden}
-.panel h2{background:var(--blue);color:white;margin:0;padding:12px 18px;font-size:22px}.body{padding:18px}
-.uploadrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.uploadrow input{flex:1;min-width:220px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#f9fcff}
-button{border:0;border-radius:9px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;background:var(--blue2);color:#fff}button:hover{filter:brightness(.94)}button:disabled{opacity:.55;cursor:not-allowed}.green{background:var(--green)}.muted{color:#56657b;font-size:14px}.status{padding:11px 14px;border-radius:9px;background:#e8f5ed;color:#176a35;margin-top:12px}.status.error{background:#fff0f0;color:#a32323}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(140px,1fr));gap:12px}.field label{display:block;font-weight:700;margin-bottom:6px}.field input{width:100%;padding:12px;border:1px solid #b7c9e0;border-radius:8px;font:inherit}.field input:focus{outline:2px solid #6eb1ff}
-.actions{text-align:center;margin-top:16px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:720px}th,td{border:1px solid #b6cde8;padding:11px;text-align:left;white-space:nowrap}th{background:#e3f0ff}td{background:#fff}.count{font-weight:700;margin:0 0 12px}
-.notice{border:1px solid #8ebcff;background:#eaf4ff;padding:14px;border-radius:10px;line-height:1.6}.footer{text-align:center;padding:16px;color:#45617e;font-size:14px}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .field:last-child{grid-column:1/-1}.uploadrow button{width:100%}}
-@media(max-width:480px){.grid{grid-template-columns:1fr}.grid .field:last-child{grid-column:auto}.body{padding:13px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ভোটার তথ্য অনুসন্ধান</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>ভোটার তথ্য অনুসন্ধান</h1><p>আপনার PDF ভোটার তালিকা থেকে প্রয়োজনীয় তথ্য খুঁজুন</p></header>
-<main>
-<section class="panel">
-<h2>📄 PDF ফাইল আপলোড</h2><div class="body">
-<div class="uploadrow"><input id="pdfFile" type="file" accept="application/pdf,.pdf" aria-label="PDF ফাইল নির্বাচন"><button id="loadBtn">ফাইল পড়ুন</button></div>
-<div class="muted">PDF ফাইলটি এই ব্রাউজারেই পড়া হবে। কোনো সার্ভারে আপলোড করা হবে না। টেক্সট-ভিত্তিক PDF সমর্থিত; স্ক্যান করা ছবির PDF থেকে লেখা স্বয়ংক্রিয়ভাবে পড়া নাও যেতে পারে।</div>
-<div id="uploadStatus" class="status" role="status">প্রথমে একটি PDF ফাইল নির্বাচন করুন।</div>
-</div></section>
-<section class="panel">
-<h2>🔎 তথ্য খুঁজুন</h2><div class="body">
-<div class="grid">
-<div class="field"><label for="name">নাম</label><input id="name" placeholder="নাম লিখুন"></div>
-<div class="field"><label for="father">পিতার নাম</label><input id="father" placeholder="পিতার নাম লিখুন"></div>
-<div class="field"><label for="mother">মাতার নাম</label><input id="mother" placeholder="মাতার নাম লিখুন"></div>
-<div class="field"><label for="year">জন্মসাল</label><input id="year" inputmode="numeric" placeholder="যেমন: ১৯৮৫"></div>
-<div class="field"><label for="voter">ভোটার নম্বর</label><input id="voter" placeholder="ভোটার নম্বর লিখুন"></div>
+<div class="page-wrapper">
+    <header class="top-header">
+        <div class="brand-area">
+            <div class="ec-emblem">
+                <span class="nk">নি ক</span>
+                <span class="bd">বাংলাদেশ</span>
+            </div>
+            <div class="header-sep"></div>
+            <div class="title-block">
+                <h1>ভোটার তথ্য অনুসন্ধান</h1>
+                <p>জাতীয় পরিচয় ভিত্তিক ভোটার তালিকা থেকে তথ্য খুঁজুন</p>
+            </div>
+        </div>
+        <div class="right-pill">
+            <span class="lens">&#9906;</span>
+            <div class="pill-text">
+                <strong>সহজে খুঁজুন</strong>
+                <span>আপনার ভোটার তথ্য</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-body">
+        <section class="upload-card">
+            <div class="upload-left">
+                <div class="pdf-badge">PDF</div>
+                <div class="upload-label">
+                    <h2>ভোটার তালিকার PDF ফাইল আপলোড করুন</h2>
+                    <p>(যেকোনো সাইজের PDF ফাইল সাপোর্ট করে — কোনো MB লিমিট নেই)</p>
+                </div>
+            </div>
+
+            <div class="file-box">
+                <input type="file" id="pdfInput" accept="application/pdf" onchange="onFileSelected()">
+                <span class="check-circle" id="fileCheck">&#10003;</span>
+            </div>
+
+            <button type="button" class="btn-green-upload" onclick="uploadAndParsePDF()">
+                &#11014; ফাইল আপলোড করুন
+            </button>
+        </section>
+
+        <div id="statusBanner" class="status-banner">
+            <span class="check-circle">&#10003;</span>
+            <span id="statusText">প্রথমে একটি PDF ফাইল আপলোড করুন, তারপর যেকোনো একটি বক্সে তথ্য লিখে সার্চ করুন।</span>
+        </div>
+
+        <section class="panel">
+            <div class="panel-head-blue">
+                <span>&#9906; তথ্য খুঁজুন (যেকোনো একটিতে লিখুন)</span>
+            </div>
+            <div class="search-fields">
+                <div class="field-card">
+                    <label for="fName">নাম</label>
+                    <input type="text" id="fName" placeholder="নাম লিখুন" oninput="handleSingleInput('name')" onkeydown="if(event.key==='Enter') runSearch()">
+                </div>
+                <div class="field-card">
+                    <label for="fFather">পিতার নাম</label>
+                    <input type="text" id="fFather" placeholder="পিতার নাম লিখুন" oninput="handleSingleInput('father')" onkeydown="if(event.key==='Enter') runSearch()">
+                </div>
+                <div class="field-card">
+                    <label for="fMother">মাতার নাম</label>
+                    <input type="text" id="fMother" placeholder="মাতার নাম লিখুন" oninput="handleSingleInput('mother')" onkeydown="if(event.key==='Enter') runSearch()">
+                </div>
+                <div class="field-card">
+                    <label for="fYear">জন্মসাল</label>
+                    <select id="fYear" onchange="handleYearSelect()">
+                        <option value="">-- নির্বাচন করুন --</option>
+                    </select>
+                </div>
+                <div class="field-card">
+                    <label for="fVoterNo">ভোটার নম্বর</label>
+                    <input type="text" id="fVoterNo" placeholder="ভোটার নম্বর লিখুন" oninput="handleSingleInput('voter')" onkeydown="if(event.key==='Enter') runSearch()">
+                </div>
+            </div>
+            <div class="search-btn-row">
+                <button type="button" class="btn-blue-search" onclick="runSearch()">&#9906; সার্চ করুন</button>
+                <button type="button" class="btn-clear" onclick="clearFilters()">রিসেট</button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head-green">
+                <span>&#10003; সার্চ ফলাফল</span>
+                <span id="countLabel" style="font-size: 14px; font-weight: 600;">মোট: ০ টি</span>
+            </div>
+            <div class="cards-container" id="resultCards">
+                <div class="no-data">সার্চ করার পর ভোটার তথ্য কার্ড আকারে এখানে দেখা যাবে।</div>
+            </div>
+        </section>
+
+        <footer class="bottom-note">
+            <div class="note-left">
+                <span class="info-badge">i</span>
+                <span><strong>উল্লেখ্য:</strong> এই তথ্য শুধুমাত্র তথ্য জানার জন্য, সরকারি নথি হিসেবে ব্যবহারযোগ্য নয়।</span>
+            </div>
+            <div class="tag-right">#MoniR-02</div>
+        </footer>
+    </main>
 </div>
-<div class="actions"><button id="searchBtn" disabled>🔍 সার্চ করুন</button> <button id="clearBtn" class="green">ফিল্টার মুছুন</button></div>
-</div></section>
-<section class="panel"><h2>✓ সার্চ ফলাফল</h2><div class="body">
-<p id="resultCount" class="count">এখনো কোনো তথ্য অনুসন্ধান করা হয়নি।</p>
-<div class="tablewrap"><table><thead><tr><th>ক্রমিক</th><th>নাম</th><th>পিতার নাম</th><th>মাতার নাম</th><th>জন্মসাল</th><th>ভোটার নম্বর</th></tr></thead><tbody id="results"><tr><td colspan="6">PDF আপলোড করে সার্চ শুরু করুন।</td></tr></tbody></table></div>
-</div></section>
-<div class="notice"><b>গোপনীয়তা:</b> এই ওয়েব অ্যাপ PDF-এর টেক্সট আপনার ডিভাইসের ব্রাউজারে প্রসেস করে। কোনো অনলাইন ডাটাবেসে তথ্য পাঠায় না। শুধুমাত্র অনুমোদিত ভোটার তালিকা ব্যবহার করুন।</div>
-<div class="footer">#MoniR-02 · ব্যক্তিগত PDF অনুসন্ধান টুল</div>
-</main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script>
-const $=id=>document.getElementById(id);
-if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-let records=[];
-function norm(s){return String(s||"").toLocaleLowerCase("bn").replace(/[০-৯]/g,d=>String("০১২৩৪৫৬৭৮৯".indexOf(d))).replace(/\s+/g," ").trim();}
-function setStatus(msg,error=false){$("uploadStatus").textContent=msg;$("uploadStatus").className="status"+(error?" error":"");}
-function extractFields(line){
- // Parses a common row style with voter number, name, father/mother, birth year in the same text line.
- const cleaned=line.replace(/\s+/g," ").trim();
- if(cleaned.length<8)return null;
- const digits=cleaned.match(/\b\d{8,17}\b/);
- const year=cleaned.match(/(?:19|20)\d{2}|(?:১[০-৯৮৭৬৫৪৩২]|২[০-৯]){2}/);
- if(!digits)return null;
- // Keep entire text as searchable fallback; structured columns are populated only when clearly separated.
- const cols=cleaned.split(/\s{2,}|\t|\|/).map(x=>x.trim()).filter(Boolean);
- return {name:cols[1]||"",father:cols[2]||"",mother:cols[3]||"",year:year?year[0]:"",voter:digits[0],raw:cleaned};
-}
-$("loadBtn").addEventListener("click",async()=>{
- const f=$("pdfFile").files[0];if(!f){setStatus("অনুগ্রহ করে PDF ফাইল নির্বাচন করুন।",true);return}
- if(!window.pdfjsLib){setStatus("PDF পাঠক লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",true);return}
- $("loadBtn").disabled=true;setStatus("PDF পড়া হচ্ছে…");
- try{
- const bytes=await f.arrayBuffer(),pdf=await pdfjsLib.getDocument({data:bytes}).promise;let lines=[];
- for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p),content=await page.getTextContent();let items=content.items.filter(x=>x.str.trim());let line="",lastY=null;
- for(const it of items){const y=Math.round(it.transform[5]);if(lastY!==null&&Math.abs(y-lastY)>4){if(line.trim())lines.push(line.trim());line=""}line+=(line?" ":"")+it.str;lastY=y}
- if(line.trim())lines.push(line.trim());
- }
- records=lines.map(extractFields).filter(Boolean);
- // Retain raw text for useful searching, without pretending every PDF layout can be parsed reliably.
- $("searchBtn").disabled=false;
- setStatus(`PDF পড়া সম্পন্ন। ${pdf.numPages} পৃষ্ঠা থেকে ${records.length}টি সম্ভাব্য নম্বরযুক্ত লাইন পাওয়া গেছে। ফলাফল PDF-এর বিন্যাসের ওপর নির্ভর করবে।`);
- $("resultCount").textContent="ফাইল পড়া হয়েছে। এখন সার্চ করুন।";render(records.slice(0,100));
- }catch(e){console.error(e);setStatus("PDF পড়তে সমস্যা হয়েছে। ফাইলটি সঠিক PDF কি না পরীক্ষা করুন।",true)}
- finally{$("loadBtn").disabled=false}
-});
-function render(rows){const tbody=$("results");tbody.replaceChildren();if(!rows.length){tbody.innerHTML='<tr><td colspan="6">কোনো মিল পাওয়া যায়নি।</td></tr>';return}
- rows.slice(0,500).forEach((r,i)=>{const tr=document.createElement("tr");[i+1,r.name,r.father,r.mother,r.year,r.voter].forEach(v=>{const td=document.createElement("td");td.textContent=v||"—";tr.appendChild(td)});tbody.appendChild(tr)})}
-function search(){const terms={name:norm($("name").value),father:norm($("father").value),mother:norm($("mother").value),year:norm($("year").value),voter:norm($("voter").value)};
- if(!Object.values(terms).some(Boolean)){$("resultCount").textContent="সার্চের জন্য অন্তত একটি ঘরে তথ্য লিখুন।";return}
- const found=records.filter(r=>{const all=norm([r.name,r.father,r.mother,r.year,r.voter,r.raw].join(" "));return Object.values(terms).every(t=>!t||all.includes(t))});
- $("resultCount").textContent=`মোট ${found.length}টি মিল পাওয়া গেছে। ${found.length>500?"প্রথম ৫০০টি দেখানো হচ্ছে।":""}`;render(found)}
-$("searchBtn").addEventListener("click",search);
-["name","father","mother","year","voter"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")search()}));
-$("clearBtn").addEventListener("click",()=>{["name","father","mother","year","voter"].forEach(id=>$(id).value="");$("resultCount").textContent="ফিল্টার মুছে দেওয়া হয়েছে।";render(records.slice(0,100))});
-</script>
-</body></html>
+
+<script src="app.js"></script>
+</body>
+</html>

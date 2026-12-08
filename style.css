@@ -339,50 +339,102 @@ body {
     cursor: pointer;
 }
 
-.table-wrap {
-    width: 100%;
-    overflow-x: auto;
+/* টেমপ্লেট অনুযায়ী ভোটার কার্ড স্টাইল */
+.cards-container {
+    padding: 16px;
+    background: #eef4fa;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 18px;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
+.voter-sheet {
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
 }
 
-thead th {
-    background: #dbeeff;
-    color: #0b3c78;
-    font-size: 17px;
+.sheet-top-bar {
+    background: #0d5c36;
+    color: #ffffff;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
     font-weight: 700;
-    padding: 10px 8px;
-    border-bottom: 1.5px solid #90caf9;
-    border-right: 1px solid #bfdbfe;
-    text-align: center;
 }
 
-tbody td {
-    padding: 10px 8px;
-    font-size: 16px;
-    font-weight: 500;
+.sheet-nid {
+    font-size: 19px;
+    letter-spacing: 0.4px;
+}
+
+.sheet-area-gender {
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0.95;
+}
+
+.sheet-body {
+    padding: 14px 16px 16px;
+}
+
+.sheet-name-label {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.sheet-name-main {
+    font-size: 21px;
+    font-weight: 700;
+    color: #c62828;
+    margin-bottom: 12px;
+    line-height: 1.25;
+}
+
+.sheet-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 18px;
+}
+
+.sheet-cell {
+    display: flex;
+    flex-direction: column;
+}
+
+.sheet-cell.full {
+    grid-column: 1 / -1;
+}
+
+.sheet-cell .k {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.sheet-cell .v {
+    font-size: 17px;
     color: #0f172a;
-    border-bottom: 1px solid #e2e8f0;
-    border-right: 1px solid #e2e8f0;
-    text-align: center;
-}
-
-tbody tr:nth-child(even) {
-    background: #f8fbff;
-}
-
-tbody tr:hover {
-    background: #e6f2ff;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 1px;
 }
 
 .no-data {
-    padding: 22px;
+    grid-column: 1 / -1;
+    padding: 24px;
     text-align: center;
     color: #64748b;
     font-size: 16px;
+    background: #ffffff;
+    border-radius: 8px;
 }
 
 .bottom-note {
@@ -436,8 +488,11 @@ tbody tr:hover {
     }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
     .search-fields {
+        grid-template-columns: 1fr;
+    }
+    .cards-container {
         grid-template-columns: 1fr;
     }
     .header-sep {
