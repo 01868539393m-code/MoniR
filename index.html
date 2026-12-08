@@ -53,35 +53,35 @@
 
         <div id="statusBanner" class="status-banner">
             <span class="check-circle">&#10003;</span>
-            <span id="statusText">PDF ফাইল আপলোড করার জন্য প্রস্তুত!</span>
+            <span id="statusText">প্রথমে একটি PDF ফাইল আপলোড করুন, তারপর যেকোনো একটি বক্সে তথ্য লিখে সার্চ করুন।</span>
         </div>
 
         <section class="panel">
             <div class="panel-head-blue">
-                <span>&#9906; তথ্য খুঁজুন</span>
+                <span>&#9906; তথ্য খুঁজুন (যেকোনো একটিতে লিখুন)</span>
             </div>
             <div class="search-fields">
                 <div class="field-card">
                     <label for="fName">নাম</label>
-                    <input type="text" id="fName" placeholder="যেমন: মোঃ মনির" onkeydown="if(event.key==='Enter') runSearch()">
+                    <input type="text" id="fName" placeholder="নাম লিখুন" oninput="handleSingleInput('name')" onkeydown="if(event.key==='Enter') runSearch()">
                 </div>
                 <div class="field-card">
                     <label for="fFather">পিতার নাম</label>
-                    <input type="text" id="fFather" placeholder="যেমন: আব্দুল করিম" onkeydown="if(event.key==='Enter') runSearch()">
+                    <input type="text" id="fFather" placeholder="পিতার নাম লিখুন" oninput="handleSingleInput('father')" onkeydown="if(event.key==='Enter') runSearch()">
                 </div>
                 <div class="field-card">
                     <label for="fMother">মাতার নাম</label>
-                    <input type="text" id="fMother" placeholder="যেমন: আছিয়া বেগম" onkeydown="if(event.key==='Enter') runSearch()">
+                    <input type="text" id="fMother" placeholder="মাতার নাম লিখুন" oninput="handleSingleInput('mother')" onkeydown="if(event.key==='Enter') runSearch()">
                 </div>
                 <div class="field-card">
                     <label for="fYear">জন্মসাল</label>
-                    <select id="fYear" onchange="runSearch()">
+                    <select id="fYear" onchange="handleYearSelect()">
                         <option value="">-- নির্বাচন করুন --</option>
                     </select>
                 </div>
                 <div class="field-card">
                     <label for="fVoterNo">ভোটার নম্বর</label>
-                    <input type="text" id="fVoterNo" placeholder="যেমন: 1234567890" onkeydown="if(event.key==='Enter') runSearch()">
+                    <input type="text" id="fVoterNo" placeholder="ভোটার নম্বর লিখুন" oninput="handleSingleInput('voter')" onkeydown="if(event.key==='Enter') runSearch()">
                 </div>
             </div>
             <div class="search-btn-row">
@@ -109,7 +109,7 @@
                     </thead>
                     <tbody id="resultTbody">
                         <tr>
-                            <td colspan="6" class="no-data">ভোটার তালিকার PDF ফাইল আপলোড করে যেকোনো তথ্য দিয়ে সার্চ করুন।</td>
+                            <td colspan="6" class="no-data">সার্চ করার পর ফলাফল এখানে দেখা যাবে।</td>
                         </tr>
                     </tbody>
                 </table>

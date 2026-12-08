@@ -296,11 +296,12 @@ body {
     width: 100%;
     border: none;
     outline: none;
-    padding: 9px 10px;
+    padding: 10px 10px;
     font-size: 15px;
     color: #1e293b;
     background: #ffffff;
     text-align: center;
+    cursor: pointer;
 }
 
 .search-btn-row {
